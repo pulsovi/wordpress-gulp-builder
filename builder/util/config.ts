@@ -39,7 +39,7 @@ export function createConfig () {
   );
 
   const using = promptConfig<boolean>(
-    'Use an instance of wp_version_server? (y/n): ',
+    'Use a version checker server? (y/n): ',
     'publish.use',
     {
       sanitize: value => ({ 'y': true, 'Y': true, 'n': false, 'N': false}[value]),
@@ -49,12 +49,12 @@ export function createConfig () {
 
   if (using) {
     promptConfig(
-      'Please indicate the URL of your wp_version_server instance : ',
+      'Please indicate the URL of your version checker server : ',
       'publish.url',
       { validate: value => (/https?:\/\/\w+.\w+/).test(value) }
     );
 
-    promptConfig('Please indicate the AuthKey of your wp_version_server instance : ', 'publish.auth');
+    promptConfig('Please indicate the shared auth key of your version checker server : ', 'publish.auth');
   }
 
   promptConfig('Default value for the Author field (leave blank if you don\'t want to set it) : ', 'author');

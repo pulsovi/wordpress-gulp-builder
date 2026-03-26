@@ -50,11 +50,16 @@ export function pluginBuild() {
 }
 
 /** Stream.Transform that postfixes the version in plugin PHP headers with ~gitBranch */
+function getPluginPostfixedVersion(version: string, gitBranch: string) {
+  return ['master', 'main'].includes(gitBranch) ? version : `${version}~${gitBranch}`;
+}
+
+/** Stream.Transform that postfixes the version in plugin PHP headers with ~gitBranch */
 function pluginPostfixVersion(version: string, gitBranch: string) {
   if (['master', 'main'].includes(gitBranch)) return new PassThrough({ objectMode: true });
   const versionEscaped = escapeRegExp(version);
   const versionRE = new RegExp(`^( \\* Version:\\s*)${versionEscaped}(\\s*)$`, 'um');
-  const replacement = `$1${version}~${gitBranch}$2`;
+  const replacement = `$1${getPluginPostfixedVersion(version, gitBranch)}$2`;
   return new Transform({
     objectMode: true,
     transform(data: Vinyl, _encoding, cb) {
@@ -75,6 +80,7 @@ function pluginPostfixVersion(version: string, gitBranch: string) {
 async function pluginBuildTask(pluginName: string, version: string, cb: (error?: Error) => void) {
   const gitBranch = await gitGetBranch();
   const isMaster = ['master', 'main'].includes(gitBranch);
+  const postfixedVersion = getPluginPostfixedVersion(version, gitBranch);
   const zipFile = isMaster ?
     `${pluginName}/${pluginName}_${version}.zip` :
     `${pluginName}/${pluginName}_${version}_${gitBranch}.zip`;
@@ -97,7 +103,7 @@ async function pluginBuildTask(pluginName: string, version: string, cb: (error?:
     dest('build/plugins'),
     log(data => `${chalk.blue(pluginName)} v${chalk.yellow(version)} PLUGIN successfully built`),
     doAction(async () => {
-      if (gitBranch === 'master') await pluginPublishVersion({ name: pluginName, version });
+      if (['master', 'main'].includes(gitBranch)) await pluginPublishVersion({ name: pluginName, version: postfixedVersion });
     }),
   );
 }

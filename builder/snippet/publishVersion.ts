@@ -16,7 +16,7 @@ const versions: Record<string, string> = {};
 export async function snippetPublishVersion (options: SnippetPublishVersionOptions) {
   const {publish} = getConfig();
   if (!publish?.use) return;
-  const url = `${publish.url}/${publish.auth}`;
+  const url = `${publish.url.replace(/\/$/u, '')}/wp-json/izi-cerfa/v1/version/publish`;
 
   const title = await snippetGetTitle(options);
   const version = await snippetGetVersion(options);
@@ -29,7 +29,14 @@ export async function snippetPublishVersion (options: SnippetPublishVersionOptio
   if (versions[title] === version) return;
   versions[title] = version;
 
-  return await axios({ method: 'POST', data: { name: title, version }, url }).then(result => {
+  return await axios({
+    method: 'POST',
+    headers: {
+      'x-izi-cerfa-auth': publish.auth,
+    },
+    data: { name: title, version },
+    url
+  }).then(result => {
     info('snippetPublishVersion', { title, version }, result.data);
     return result;
   }, error => {

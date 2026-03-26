@@ -11,7 +11,7 @@ import { pluginProcessDoc } from './processDoc.js';
 import { pluginVersionPublisher } from './publishVersion.js';
 
 /**
- * Return stream.Duplex which input Vinyl file from project and copy them to the server FS
+ * Return stream.Duplex which input Vinyl file from project and copy them to the localhost server FS
  */
 export function pluginsSendFileToServer () {
   const cwd = `${getConfig().server.root}/wp-content/plugins`;

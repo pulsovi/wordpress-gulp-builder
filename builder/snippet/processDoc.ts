@@ -37,11 +37,12 @@ function snippetDocFormat () {
       try {
         const snippetName = snippetGetName(data.path);
         const version = await snippetGetVersion({ name: snippetName, async: true });
+        const safeVersion = version ?? '';
         const html = await vinylToString(data);
         const title = await snippetGetTitle({ name: snippetName, isRequired: true, async: true, html });
         const config = getConfig();
-        const versionServer = config.publish?.use ? config.publish.url : false;
-        const versionLogo = versionServer ? `<img src="${versionServer}/check?name=${encodeURIComponent(title)}&amp;version=${version}" style="vertical-align: bottom;width: 1.3em;">` : '';
+        const versionServer = config.publish?.use ? config.publish.url.replace(/\/$/u, '') : false;
+        const versionLogo = versionServer ? `<img src="${versionServer}/?izi_cerfa_version_check=1&amp;name=${encodeURIComponent(title)}&amp;version=${encodeURIComponent(safeVersion)}" style="vertical-align: bottom;width: 1.3em;">` : '';
         // const filtered = doc.replace(//ug, '🔗');
         data.contents = Buffer.from(`<div><p style="display: inline-block; margin: 0">Version ${version} ${versionLogo}</p><details style="display: inline-block; margin-left:1em;"><summary><h1 style="display: inline-block;">Documentation</h1></summary>${html}</details></div>`);
         cb(null, data);

@@ -42,12 +42,16 @@ export function pluginVersionPublisher () {
 export async function pluginPublishVersion (options: PluginPublishVersionOptions) {
   const {publish} = getConfig();
   if (!publish?.use) return;
-  const url = `${publish.url}/${publish.auth}`;
+  const url = `${publish.url.replace(/\/$/u, '')}/wp-json/izi-cerfa/v1/version/publish`;
   const title = await pluginGetTitle({ ...options, async: true });
   const version = await pluginGetVersion({ ...options, async: true });
 
   if (!title || !version) {
     info('cannot publish version for this plugin, title or version missing', { options, title, version });
+    return;
+  }
+  if (version.includes('~')) {
+    info('cannot publish version for this plugin, postfixed versions are not publishable', { title, version });
     return;
   }
 
@@ -56,6 +60,9 @@ export async function pluginPublishVersion (options: PluginPublishVersionOptions
 
   return await axios({
     method: 'POST',
+    headers: {
+      'x-izi-cerfa-auth': publish.auth,
+    },
     data: { name: title, version },
     url
   }).then(result => {

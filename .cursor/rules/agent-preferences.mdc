@@ -1,0 +1,18 @@
+---
+description: Préférences agent persistées pour ce projet
+alwaysApply: true
+---
+
+# Préférences de travail (persistées)
+
+- Répondre en français.
+- Ne pas coupler le nouveau module de config avec le module legacy.
+- La migration entre legacy et nouveau module doit se faire dans le code appelant, explicitement.
+- Pour les classes, rendre la visibilité explicite pour toutes les méthodes/propriétés (`public`, `protected`, `private`).
+- Préférer les classes avec `constructor private` et méthode statique d'instanciation au lieu d'objets natifs comportant des fonctions comme propriétés.
+- Quand un singleton est requis, exposer une méthode statique dédiée (ex: `getInstance()`).
+
+# Contexte config du projet
+
+- Le système de config legacy reste inchangé tant que les appelants ne sont pas migrés.
+- Le nouveau système de config évolue séparément, sans fallback automatique vers legacy dans son runtime.

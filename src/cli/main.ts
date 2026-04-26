@@ -1,7 +1,6 @@
 import { Command } from 'commander';
 
 import { runLegacyGulpTask } from '../adapters/legacy/gulp.js';
-import { createConfig } from '../core/config/createConfig.js';
 import { registerNativeCommands } from './commands/index.js';
 import { LEGACY_TASK_SET, LEGACY_TASKS } from './constants.js';
 
@@ -18,8 +17,6 @@ function registerLegacyCommands(program: Command) {
 }
 
 async function main() {
-  await createConfig();
-
   const firstArg = process.argv[2];
   if (firstArg && LEGACY_TASK_SET.has(firstArg)) {
     runLegacyGulpTask(firstArg);

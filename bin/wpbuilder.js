@@ -1,86 +1,23 @@
+#!/usr/bin/env node
+
 /**
- * Point d'entrée hybride : commandes legacy → Gulp, nouvelles commandes → moteur natif (Commander + streams).
+ * Wrapper CLI stable :
+ * - garde le point d'entree npm dans "bin/"
+ * - delegue vers le code compile TypeScript dans "dist/cli/main.js"
  */
 import path from 'path';
-import { fileURLToPath } from 'url';
-import { Command } from 'commander';
-import { createConfig } from '../dist/builder/util/config.js';
+import { fileURLToPath, pathToFileURL } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const LEGACY_TASKS = new Set([
-  'addPlugin',
-  'addSnippet',
-  'build',
-  'dev',
-  'init',
-  'updatePot',
-  'sinceUnreleased',
-]);
+const compiledMain = path.resolve(__dirname, '../dist/cli/main.js');
 
-/** Délègue à Gulp pour une tâche legacy (comportement actuel). */
-async function runGulp(taskName, args = process.argv.slice(3)) {
-  const cwd = path.resolve(process.cwd());
-  const gulpfile = path.resolve(__dirname, '../dist/gulpfile.js');
-  process.argv = [
-    process.argv[0],
-    process.argv[1],
-    '--cwd', cwd,
-    '-f', gulpfile,
-    taskName,
-    ...args,
-  ];
-  const { default: run } = await import('gulp-cli');
-  run();
-}
-
-/** Point d'entrée : si première position = tâche legacy → Gulp, sinon Commander. */
-function main() {
-  createConfig();
-
-  const firstArg = process.argv[2];
-  const isLegacy = firstArg && LEGACY_TASKS.has(firstArg);
-
-  if (isLegacy) {
-    runGulp(firstArg);
-    return;
+try {
+  await import(pathToFileURL(compiledMain).href);
+} catch (error) {
+  console.error('[wpbuilder] Impossible de charger le CLI compile :', compiledMain);
+  console.error('[wpbuilder] Lancez `yarn build` (ou `npm run build`) puis reessayez.');
+  if (error instanceof Error && error.message) {
+    console.error('[wpbuilder] Detail:', error.message);
   }
-
-  // Commander pour aide, options globales et futures nouvelles commandes
-  const program = new Command();
-
-  program
-    .name('wpbuilder')
-    .description('Outil de développement et compilation pour projets WordPress')
-    .version(process.env.npm_package_version || '1.1.0');
-
-  // Enregistrer les commandes legacy (délégation Gulp) pour --help et cohérence
-  for (const task of LEGACY_TASKS) {
-    program
-      .command(task)
-      .description(`(legacy Gulp) Exécute la tâche "${task}"`)
-      .allowUnknownOption()
-      .action((_opts, cmd) => {
-        runGulp(cmd.name(), process.argv.slice(3));
-      });
-  }
-
-  // Exemple de nouvelle commande (moteur natif, sans Gulp) — à étendre
-  program
-    .command('info')
-    .description('Affiche des infos du projet (nouveau moteur, sans Gulp)')
-    .action(async () => {
-      const { readFileSync } = await import('fs');
-      const pkgPath = path.resolve(process.cwd(), 'package.json');
-      try {
-        const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
-        console.log('Projet:', pkg.name || '(sans nom)');
-        console.log('CWD:', process.cwd());
-      } catch {
-        console.log('CWD:', process.cwd());
-      }
-    });
-
-  program.parse();
+  process.exit(1);
 }
-
-main();

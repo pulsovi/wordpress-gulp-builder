@@ -2,12 +2,15 @@
   "name": "wp-gulp-builder",
   "version": "1.1.0",
   "bin": {
-    "wpbuilder": "bin/wpbuilder"
+    "wpbuilder": "bin/wpbuilder.js"
   },
   "scripts": {
-    "build": "tsc && cp builder/util/github-model.html dist/builder/util",
-    "dev": "cp builder/util/github-model.html dist/builder/util && tsc --watch",
-    "postinstall": "tsc && cp builder/util/github-model.html dist/builder/util"
+    "build:legacy": "tsc -p tsconfig.legacy.json",
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "build": "npm run build:legacy && npm run build:cli && cp builder/util/github-model.html dist/builder/util",
+    "dev": "cp builder/util/github-model.html dist/builder/util && tsc -p tsconfig.legacy.json --watch",
+    "dev:cli": "tsc -p tsconfig.cli.json --watch",
+    "postinstall": "npm run build"
   },
   "dependencies": {
     "@types/fs-extra": "^11",

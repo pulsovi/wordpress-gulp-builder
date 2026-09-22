@@ -25,6 +25,7 @@ export function pluginWatchFiles (cb) {
 }
 
 function watchProjectFiles () {
+  let count = 0;
   const fileExcludeExts = ['mo', 'po', 'json'];
   const watcher = chokidar.watch('.', {
     cwd: 'src/plugins',
@@ -33,6 +34,11 @@ function watchProjectFiles () {
     ignored: pluginsIgnoreFilter({ base: 'src/plugins', fileExcludeExts }),
   });
   watcher.on('change', file => {console.log('change', file);});
+  watcher.on('add', file => { count += 1; });
+  watcher.on('ready', () => {
+    console.log('watchProjectFiles: ready. Files watched: ', count);
+  });
+
   return pipeline(
     FSWatcherToStream(watcher),
     pluginsSendFileToServer(),

@@ -19,10 +19,25 @@ interface Config {
 }
 
 let config: Config | null = null;
-try { config = JSON.parse(fs.readFileSync('.wpbuilderrc.json', 'utf8')); }
-catch (error) { createConfig(); }
+try {
+  config = JSON.parse(fs.readFileSync('.wpbuilderrc.json', 'utf8'));
+} catch {
+  // Leave null — interactive createConfig() is explicit only (not an import side effect).
+}
 
-export function getConfig () { return config!; }
+/** Passive read — never prompts or writes. */
+export function tryGetConfig (): Config | null {
+  return config;
+}
+
+/**
+ * Config required by interactive flows (e.g. dev).
+ * If missing in memory, creates / completes via createConfig().
+ */
+export function getConfig (): Config {
+  if (config === null) createConfig();
+  return config!;
+}
 
 export function createConfig () {
   promptConfig(

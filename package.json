@@ -10,6 +10,7 @@
     "build": "npm run build:legacy && npm run build:cli && cp builder/util/github-model.html dist/builder/util",
     "dev": "cp builder/util/github-model.html dist/builder/util && tsc -p tsconfig.legacy.json --watch",
     "dev:cli": "tsc -p tsconfig.cli.json --watch",
+    "test": "node --test tests/*.test.mjs",
     "postinstall": "npm run build"
   },
   "dependencies": {

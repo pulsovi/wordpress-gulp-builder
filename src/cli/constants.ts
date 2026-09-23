@@ -1,7 +1,6 @@
 export const LEGACY_TASKS = [
   'addPlugin',
   'addSnippet',
-  'build',
   'dev',
   'init',
   'updatePot',

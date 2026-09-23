@@ -1,7 +1,7 @@
 # Native build hors config et hors gulp-cli
 
-**Status:** open
-**Triage:** ready-for-agent
+**Status:** delivered
+**Delivered:** 2026-09-23
 **Labels:** `bug`
 
 ## Problem Statement
@@ -65,3 +65,10 @@ Aujourd'hui, lancer `wpbuilder build` exige de facto un fichier de configuration
 - Cause racine rappelée : effet de bord à l'import de la config legacy (`createConfig` / prompts) + chargement monolithe du gulpfile via le chemin legacy.
 - Tickets d'implémentation : voir `.scratch/native-build/issues/`.
 - Décision produit tranchée en triage : option 2 (hors gulp-cli), seams et découpage validés par le mainteneur.
+- Compat gulp directe : le gulpfile peut encore exporter `build` ; la commande CLI native n'exige pas la suppression de cet export.
+
+## Comments
+
+**2026-09-23 — Delivered**
+Issues `01-lazy-legacy-config` et `02-native-build-command` livrées. `wpbuilder build` est native hors gulp-cli, sans prompt sans config.
+

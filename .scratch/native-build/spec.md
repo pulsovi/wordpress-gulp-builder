@@ -40,7 +40,7 @@ Aujourd'hui, lancer `wpbuilder build` exige de facto un fichier de configuration
 - **Config legacy lazy** : plus d'appel automatique de création/prompt au chargement du module de config legacy. Lecture / création uniquement sur demande explicite des flux qui en ont besoin.
 - **Publish optionnel** : si la config legacy est absente, les chemins de publish déclenchés par le build no-op (pas d'erreur bloquante, pas de prompt). Si la config est présente et le publish activé, comportement inchangé.
 - **Nouveau moteur de config** : hors de ce chantier — pas de branchement de `build` sur le runtime config nouveau, pas de fallback automatique legacy ↔ nouveau.
-- **Seam de vérification** : la commande CLI `wpbuilder build` (comportement externe) ; le prefactor config lazy est un enabler, pas un produit séparé pour l'utilisateur.
+- **Seam de vérification** : la commande CLI `wpbuilder build` (comportement externe) ; le prefix config lazy est un enabler, pas un produit séparé pour l'utilisateur.
 - **Compat gulp directe** : conserver l'export `build` côté gulpfile pour d'éventuels appels gulp directs n'est pas un objectif de ce spec, mais sa suppression n'est pas requise non plus (voir Out of Scope).
 
 ## Testing Decisions
@@ -65,10 +65,9 @@ Aujourd'hui, lancer `wpbuilder build` exige de facto un fichier de configuration
 - Cause racine rappelée : effet de bord à l'import de la config legacy (`createConfig` / prompts) + chargement monolithe du gulpfile via le chemin legacy.
 - Tickets d'implémentation : voir `.scratch/native-build/issues/`.
 - Décision produit tranchée en triage : option 2 (hors gulp-cli), seams et découpage validés par le mainteneur.
-- Compat gulp directe : le gulpfile peut encore exporter `build` ; la commande CLI native n'exige pas la suppression de cet export.
+- Compat gulpfile : l'export `build` du gulpfile peut rester pour des appels gulp directs ; la commande CLI native n'implique pas sa suppression.
 
 ## Comments
 
 **2026-09-23 — Delivered**
-Issues `01-lazy-legacy-config` et `02-native-build-command` livrées. `wpbuilder build` est native hors gulp-cli, sans prompt sans config.
-
+Issues `01-lazy-legacy-config` et `02-native-build-command` livrées. `wpbuilder build` est natif (hors gulp-cli), config legacy lazy, publish optionnel no-op sans config. Vérifié avec `yarn test` et `yarn build`.

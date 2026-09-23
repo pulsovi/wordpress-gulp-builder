@@ -11,14 +11,14 @@ const wpbuilderBin = path.join(repoRoot, 'bin/wpbuilder.js');
 const gulpfilePath = path.join(repoRoot, 'dist/gulpfile.js');
 
 /**
- * @param {{ cwd?: string, args: string[], timeoutMs?: number, input?: string, env?: Record<string, string> }} options
+ * @param {{ cwd?: string, args: string[], timeoutMs?: number }} options
  */
-function runWpbuilder ({ cwd = repoRoot, args, timeoutMs = 20000, input = '', env = {} }) {
+function runWpbuilder ({ cwd = repoRoot, args, timeoutMs = 20000 }) {
   return new Promise(resolve => {
     const child = spawn(process.execPath, [wpbuilderBin, ...args], {
       cwd,
-      env: { ...process.env, ...env },
-      stdio: ['pipe', 'pipe', 'pipe'],
+      env: process.env,
+      stdio: ['ignore', 'pipe', 'pipe'],
     });
 
     let stdout = '';
@@ -46,9 +46,6 @@ function runWpbuilder ({ cwd = repoRoot, args, timeoutMs = 20000, input = '', en
       clearTimeout(timer);
       finish({ timedOut: false, code: exitCode, stdout, stderr });
     });
-
-    if (input) child.stdin.write(input);
-    child.stdin.end();
   });
 }
 

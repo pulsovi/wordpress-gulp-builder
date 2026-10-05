@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 import { info } from '../util/log.js';
-import { getConfig } from '../util/config.js';
+import { tryGetConfig } from '../util/config.js';
 
 import { snippetGetTitle } from './getTitle.js';
 import type { SnippetGetTitleOptions } from './getTitle.js';
@@ -14,7 +14,8 @@ const versions: Record<string, string> = {};
 
 /** publish given version as last version of given snippet */
 export async function snippetPublishVersion (options: SnippetPublishVersionOptions) {
-  const {publish} = getConfig();
+  const config = tryGetConfig();
+  const publish = config?.publish;
   if (!publish?.use) return;
   const url = `${publish.url.replace(/\/$/u, '')}/wp-json/izi-cerfa/v1/version/publish`;
 

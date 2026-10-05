@@ -1,7 +1,7 @@
 import axios from 'axios';
 import type Vinyl from 'vinyl';
 
-import { getConfig } from '../util/config.js';
+import { tryGetConfig } from '../util/config.js';
 import { info } from '../util/log.js';
 
 import { pluginGetTitle } from './getTitle.js';
@@ -40,7 +40,8 @@ export function pluginVersionPublisher () {
  * publish given version as last version of given plugin
  */
 export async function pluginPublishVersion (options: PluginPublishVersionOptions) {
-  const {publish} = getConfig();
+  const config = tryGetConfig();
+  const publish = config?.publish;
   if (!publish?.use) return;
   const url = `${publish.url.replace(/\/$/u, '')}/wp-json/izi-cerfa/v1/version/publish`;
   const title = await pluginGetTitle({ ...options, async: true });

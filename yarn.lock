@@ -2,7 +2,7 @@
 # Manual changes might be lost - proceed with caution!
 
 __metadata:
-  version: 8
+  version: 10
   cacheKey: 10
 
 "@cspotcode/source-map-support@npm:^0.8.0":
@@ -67,6 +67,47 @@ __metadata:
   checksum: 10/115e8ceeec6bc69dff2048b35c0ab4f8bbee12d8bb6c1f4af758604586d802b6e669dcb02dda61d078de42c2b4ddce41b3d9e726d7daa6b4b850f4adbf7333ff
   languageName: node
   linkType: hard
+
+"@pulsovi/wp-gulp-builder@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "@pulsovi/wp-gulp-builder@workspace:."
+  dependencies:
+    "@types/fs-extra": "npm:^11"
+    "@types/gulp": "npm:^4.0.13"
+    "@types/inquirer": "npm:^9.0.3"
+    "@types/node": "npm:^16"
+    axios: "npm:^1.4.0"
+    chalk: "npm:^4"
+    chokidar: "npm:^4.0.3"
+    commander: "npm:^12.0.0"
+    duplexify: "npm:^4.1.2"
+    fancy-log: "npm:^1.3.2"
+    fs-extra: "npm:^11.3.4"
+    gulp: "npm:^4.0.2"
+    gulp-cli: "npm:^2.3.0"
+    gulp-filter: "npm:^7.0.0"
+    gulp-markdown: "npm:^6"
+    gulp-rename: "npm:^2.0.0"
+    gulp-zip: "npm:^5.1.0"
+    inquirer: "npm:^8"
+    lead: "npm:^4.0.0"
+    mysql2: "npm:^3.2.4"
+    prompt-sync: "npm:^4.2.0"
+    pumpify: "npm:^2.0.1"
+    streamfilter: "npm:^3.0.0"
+    ts-node: "npm:^10.9.1"
+    typescript: "npm:^5.1.3"
+    vinyl: "npm:^3.0.0"
+    vinyl-file: "npm:^5.0.0"
+  peerDependencies:
+    esbuild: "*"
+  peerDependenciesMeta:
+    esbuild:
+      optional: true
+  bin:
+    wpbuilder: bin/wpbuilder.js
+  languageName: unknown
+  linkType: soft
 
 "@tootallnate/once@npm:2":
   version: 2.0.0
@@ -3926,14 +3967,14 @@ __metadata:
 
 "resolve@patch:resolve@npm%3A^1.1.6#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.1.7#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.10.0#optional!builtin<compat/resolve>, resolve@patch:resolve@npm%3A^1.4.0#optional!builtin<compat/resolve>":
   version: 1.22.3
-  resolution: "resolve@patch:resolve@npm%3A1.22.3#optional!builtin<compat/resolve>::version=1.22.3&hash=c3c19d"
+  resolution: "resolve@patch:resolve@npm%3A1.22.3#optional!builtin<compat/resolve>::version=1.22.3&hash=9bd1a5"
   dependencies:
     is-core-module: "npm:^2.12.0"
     path-parse: "npm:^1.0.7"
     supports-preserve-symlinks-flag: "npm:^1.0.0"
   bin:
     resolve: bin/resolve
-  checksum: 10/b775dffbad4d4ed3ae498a37d33a96282d64de50955f7642258aeaa2886e419598f4dfe837c0e31bcc6eb448287c1578e899dffe49eca76ef393bf8605a3b543
+  checksum: 10/a5cdb3ee46c61450ef9f981a19c2eaf5a46fdc9c6511204dadec0465dea366846dfa2d87cf27397b651387eb8a10f5fb319246ca8883faeef333c8e6320d808e
   languageName: node
   linkType: hard
 
@@ -4963,44 +5004,6 @@ __metadata:
   checksum: 10/d5f8027b9a8255a493a94e4ec1b74a27bff6679d5ffe29316a3215e4712945c84ef73ca4045c7e20ae7d0c72f5f57f296e04a4928e773d4276a2f1222e4c2e99
   languageName: node
   linkType: hard
-
-"wp-gulp-builder@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "wp-gulp-builder@workspace:."
-  dependencies:
-    "@types/fs-extra": "npm:^11"
-    "@types/gulp": "npm:^4.0.13"
-    "@types/inquirer": "npm:^9.0.3"
-    "@types/node": "npm:^16"
-    axios: "npm:^1.4.0"
-    chalk: "npm:^4"
-    chokidar: "npm:^4.0.3"
-    commander: "npm:^12.0.0"
-    duplexify: "npm:^4.1.2"
-    fancy-log: "npm:^1.3.2"
-    fs-extra: "npm:^11.3.4"
-    gulp: "npm:^4.0.2"
-    gulp-cli: "npm:^2.3.0"
-    gulp-filter: "npm:^7.0.0"
-    gulp-markdown: "npm:^6"
-    gulp-rename: "npm:^2.0.0"
-    gulp-zip: "npm:^5.1.0"
-    inquirer: "npm:^8"
-    lead: "npm:^4.0.0"
-    mysql2: "npm:^3.2.4"
-    prompt-sync: "npm:^4.2.0"
-    pumpify: "npm:^2.0.1"
-    streamfilter: "npm:^3.0.0"
-    ts-node: "npm:^10.9.1"
-    typescript: "npm:^5.1.3"
-    vinyl: "npm:^3.0.0"
-    vinyl-file: "npm:^5.0.0"
-  peerDependencies:
-    esbuild: "*"
-  bin:
-    wpbuilder: bin/wpbuilder.js
-  languageName: unknown
-  linkType: soft
 
 "wrap-ansi-cjs@npm:wrap-ansi@^7.0.0, wrap-ansi@npm:^7.0.0":
   version: 7.0.0

@@ -1,9 +1,37 @@
 {
-  "name": "wp-gulp-builder",
+  "name": "@pulsovi/wp-gulp-builder",
   "version": "1.1.0",
+  "description": "Outil de développement et de compilation pour projets WordPress",
+  "type": "module",
+  "keywords": [
+    "wordpress",
+    "gulp",
+    "cli",
+    "plugin",
+    "snippet"
+  ],
+  "homepage": "https://github.com/pulsovi/wordpress-gulp-builder#readme",
+  "bugs": {
+    "url": "https://github.com/pulsovi/wordpress-gulp-builder/issues"
+  },
+  "license": "GPL-3.0-or-later",
+  "author": "David GABISON <david.gabison@outlook.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pulsovi/wordpress-gulp-builder.git"
+  },
   "bin": {
     "wpbuilder": "bin/wpbuilder.js"
   },
+  "main": "./dist/gulpfile.js",
+  "exports": {
+    ".": "./dist/gulpfile.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "dist/"
+  ],
   "scripts": {
     "build:legacy": "tsc -p tsconfig.legacy.json",
     "build:cli": "tsc -p tsconfig.cli.json",
@@ -11,13 +39,9 @@
     "dev": "cp builder/util/github-model.html dist/builder/util && tsc -p tsconfig.legacy.json --watch",
     "dev:cli": "tsc -p tsconfig.cli.json --watch",
     "test": "node --test tests/*.test.mjs",
-    "postinstall": "npm run build"
+    "prepack": "npm run build"
   },
   "dependencies": {
-    "@types/fs-extra": "^11",
-    "@types/gulp": "^4.0.13",
-    "@types/inquirer": "^9.0.3",
-    "@types/node": "^16",
     "axios": "^1.4.0",
     "chalk": "^4",
     "chokidar": "^4.0.3",
@@ -37,18 +61,31 @@
     "prompt-sync": "^4.2.0",
     "pumpify": "^2.0.1",
     "streamfilter": "^3.0.0",
-    "ts-node": "^10.9.1",
     "typescript": "^5.1.3",
     "vinyl": "^3.0.0",
     "vinyl-file": "^5.0.0"
   },
-  "description": "A comprehensive tool that assist the development and compilation of a wordpress project",
-  "repository": "https://github.com/pulsovi/wordpress-gulp-builder.git",
-  "author": "David GABISON <david.gabison@outlook.com>",
-  "license": "GPL-3.0-or-later",
-  "packageManager": "yarn@4.6.0",
-  "type": "module",
+  "devDependencies": {
+    "@types/fs-extra": "^11",
+    "@types/gulp": "^4.0.13",
+    "@types/inquirer": "^9.0.3",
+    "@types/node": "^16",
+    "ts-node": "^10.9.1"
+  },
   "peerDependencies": {
     "esbuild": "*"
+  },
+  "peerDependenciesMeta": {
+    "esbuild": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "yarn@4.19.0",
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://marchev.tail6949ab.ts.net:4873"
   }
 }
